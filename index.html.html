@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qavalli Bhopal | Royal Indian Fine Dining</title>
+<meta name="description" content="Qavalli, Second Floor, Bansal One, Habibganj, Bhopal. Elegant dining, celebrations and table requests on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#5A1025;--wine:#310814;--red:#7A1E36;--gold:#C6A15B;--champ:#E5D0A0;--ivory:#F4EFE5;--beige:#D8C9B5;--night:#160F11;--light:#F5EBDD;
+--bg:#160F11;--panel:#21161a;--text:#F5EBDD;--muted:#c9bbae;--accent:#C6A15B;--line:rgba(198,161,91,.32);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+[data-theme=light]{--bg:#F4EFE5;--panel:#fffaf1;--text:#2a161b;--muted:#665058;--accent:#7a5a1e;--line:rgba(122,90,30,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.7 var(--sans);transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:var(--serif);font-weight:500;line-height:1.12}
+h1{font-size:clamp(2.8rem,7.5vw,6.2rem)}h2{font-size:clamp(2.1rem,4.2vw,3.4rem)}h3{font-size:1.6rem}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin:auto}
+.sec{padding:clamp(4rem,9vw,7.5rem) 0}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.rule{display:flex;align-items:center;gap:.7rem;margin:1.5rem 0;color:var(--gold)}
+.rule:before,.rule:after{content:"";height:1px;width:56px;background:var(--gold)}
+.rule span{width:8px;height:8px;border:1px solid var(--gold);transform:rotate(45deg)}
+h2{margin-bottom:.6rem}.center{text-align:center}.center .rule{justify-content:center}
+.muted{color:var(--muted)}.lead{max-width:56ch;color:var(--muted)}.center .lead{margin:auto}
+.btn{display:inline-block;padding:.95rem 1.8rem;border:1px solid var(--gold);font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-align:center;transition:.3s}
+.btn:hover{background:var(--gold);color:var(--night)}
+.btn.solid{background:var(--gold);color:var(--night)}.btn.solid:hover{background:var(--champ)}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}.center .btns{justify-content:center}
+.ph{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,transparent 9px,rgba(198,161,91,.22) 10px,transparent 11px) 0 0/44px 44px,linear-gradient(160deg,var(--red),var(--wine))}
+.ph img{transition:transform 1.2s}.ph:hover img{transform:scale(1.05)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:.35s;color:var(--light)}
+header.solidbg{background:rgba(49,8,20,.97);border-color:rgba(198,161,91,.4)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:82px;gap:1rem}
+.logo{font-size:1.7rem;letter-spacing:.28em;color:var(--champ)}
+.logo small{display:block;font:500 .55rem var(--sans);letter-spacing:.62em;color:var(--light);text-align:center}
+nav{display:flex;gap:1.6rem;font-size:.85rem;letter-spacing:.05em}
+nav a{padding:.3rem 0;border-bottom:1px solid transparent}nav a[aria-current=page]{color:var(--champ);border-color:var(--gold)}
+.tools{display:flex;align-items:center;gap:.5rem}
+.icon{width:42px;height:42px;display:grid;place-items:center;position:relative;font-size:1.2rem}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+.badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--night);font:700 .65rem/18px var(--sans);text-align:center}
+.head-cta{padding:.7rem 1.1rem}#burger,.navcta{display:none}
+@media(max-width:1100px){
+ #burger{display:grid}.head-cta{display:none}
+ nav{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);height:100dvh;background:var(--wine);flex-direction:column;justify-content:center;padding:2.5rem;gap:1.3rem;font:1.8rem var(--serif);transform:translateX(100%);visibility:hidden;transition:.4s;border-left:1px solid var(--gold)}
+ nav.open{transform:none;visibility:visible}.navcta{display:block;font:700 .75rem var(--sans)}
+ #burger{position:relative;z-index:2}
+}
+/* pages */
+.page{display:none}.page.active{display:block;animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+@keyframes zoom{to{transform:scale(1.12)}}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--light);overflow:hidden;background:var(--wine)}
+.hero.short{min-height:64svh}
+.hero>.ph{position:absolute;inset:0}.hero>.ph img{animation:zoom 18s ease-out forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,15,17,.65),rgba(49,8,20,.62) 50%,rgba(22,15,17,.92))}
+.hero .wrap{position:relative;z-index:1;padding:7rem 1rem 5rem}
+.hero .eyebrow{color:var(--champ)}.hero p.sub{max-width:54ch;margin:1rem auto 0}
+.hero .wrap>*{animation:fade 1s both}.hero .wrap>:nth-child(2){animation-delay:.2s}.hero .wrap>:nth-child(3){animation-delay:.4s}.hero .wrap>:nth-child(4){animation-delay:.55s}
+.hero .btns{justify-content:center}
+.frame:before{content:"";position:absolute;inset:96px 20px 20px;border:1px solid rgba(198,161,91,.35);z-index:1;pointer-events:none}
+.scroll{position:absolute;z-index:1;bottom:28px;left:50%;translate:-50% 0;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase}
+.scroll:after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:var(--gold);animation:drop 2s infinite}
+@keyframes drop{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.split>.ph{aspect-ratio:4/5;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:12px}
+.split.flip>.ph{order:-1}.split+.split{margin-top:6rem}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split.flip>.ph{order:0}}
+.band{background:var(--wine);color:var(--light);--text:#F5EBDD;--muted:#d6c6ba;--accent:#E5D0A0}
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:3rem}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;color:var(--text)}
+.band .card{--panel:#21161a}
+.card>.ph{aspect-ratio:4/3}.card .body{padding:1.3rem;display:flex;flex-direction:column;flex:1;gap:.5rem}
+.card p{color:var(--muted);font-size:.9rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:auto;padding-top:.8rem}
+.price{font:600 1.5rem var(--serif);color:var(--accent)}
+.veg{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid #3f9a55;flex:none}
+.veg:after{content:"";width:8px;height:8px;border-radius:50%;background:#3f9a55}
+.veg.non{border-color:#c4483b}.veg.non:after{background:#c4483b}
+.tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.add{padding:.6rem 1rem;border:1px solid var(--gold);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}.add:hover{background:var(--gold);color:var(--night)}
+.qty{display:flex;align-items:center;border:1px solid var(--gold)}.qty button{width:36px;height:36px}.qty span{min-width:24px;text-align:center}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:3rem;border-top:1px solid var(--line)}
+.features article{padding:2.5rem 1.8rem;border-bottom:1px solid var(--line)}.features b{font:italic 400 2.4rem var(--serif);color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:3rem}
+.gallery figure{position:relative}.gallery .big{grid-area:span 2/span 2}.gallery .tall{grid-row:span 2}.gallery .wide{grid-column:span 2}
+.gallery figcaption{position:absolute;inset:auto 0 0;padding:2rem 1rem .8rem;background:linear-gradient(transparent,rgba(22,15,17,.9));color:var(--light);font:1.15rem var(--serif)}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+.stars{color:var(--accent);letter-spacing:.2em}
+/* menu */
+.menuhead{padding:9rem 0 3rem;background:var(--wine);color:var(--light);border-bottom:1px solid var(--gold)}
+.menuhead h1{font-size:clamp(2.6rem,6vw,4.8rem)}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1rem}
+.field,input,select,textarea{background:var(--panel);border:1px solid var(--line);padding:.85rem 1rem;width:100%}
+.controls input{flex:1;min-width:220px;width:auto}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0 .8rem;border-bottom:1px solid var(--line)}
+.chip{white-space:nowrap;padding:.6rem 1.1rem;border:1px solid var(--line);font-size:.8rem}
+.chip[aria-pressed=true]{background:var(--burg);color:var(--light);border-color:var(--gold)}
+/* forms */
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;background:var(--panel);border:1px solid var(--gold);padding:clamp(1.2rem,4vw,3rem);margin-top:2.5rem}
+form .full{grid-column:1/-1}label{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem;color:var(--accent)}
+form input,form select,form textarea{background:var(--bg)}
+.err{display:block;color:#e8796b;font-size:.82rem;min-height:1.2em}[data-theme=light] .err{color:#a3261a}[aria-invalid=true]{border-color:#d9584a}
+.note{padding:1rem;border:1px solid var(--line)}.note.bad{border-color:#d9584a}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+.info{display:grid;gap:1.6rem}.info div{border-bottom:1px solid var(--line);padding-bottom:1.2rem}
+iframe{width:100%;height:100%;min-height:420px;border:1px solid var(--gold)}
+footer{background:var(--night);color:var(--light);border-top:1px solid var(--gold);padding:4rem 0 6rem;font-size:.9rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2.5rem}
+footer h4{font:700 .7rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}footer a{display:block}footer a:hover{color:var(--champ)}
+/* cart */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;opacity:0;visibility:hidden;transition:.3s}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);z-index:61;background:var(--bg);border-left:1px solid var(--gold);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:.35s}
+.open.shade{opacity:1;visibility:visible}.open.drawer{transform:none;visibility:visible}
+.dhead,.dfoot{padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dfoot{display:grid;gap:.8rem;border-top:1px solid var(--line);border-bottom:0}
+.items{flex:1;overflow:auto;padding:0 1.4rem}.item{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.link{text-decoration:underline;font-size:.82rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--burg);color:var(--light);border:1px solid var(--gold);padding:.7rem 1.2rem;z-index:70;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:90%}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="header">
+ <div class="wrap bar">
+  <a class="logo" href="#home">QAVALLI<small>BHOPAL</small></a>
+  <nav id="nav" aria-label="Main">
+   <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#reservations">Reservations &amp; Parties</a><a href="#contact">Contact</a>
+   <a class="btn solid navcta" href="#reservations">Reserve a Table</a>
+  </nav>
+  <div class="tools">
+   <button class="icon" id="theme" aria-label="Switch between dark and light mode">◐</button>
+   <button class="icon" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="count">0</span></button>
+   <a class="btn head-cta" href="#reservations">Reserve a Table</a>
+   <button class="icon" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="home" data-title="Home">
+ <div class="hero frame">
+  <div class="ph"><img data-img="1517248135467-4c7edcad34c1" data-w="2000" alt=""></div>
+  <div class="wrap">
+   <p class="eyebrow">An Extraordinary Dining Experience</p>
+   <h1>A World of Royal<br><em>Indulgence.</em></h1>
+   <p class="sub">Discover a captivating dining experience where exquisite flavours, timeless elegance, and extraordinary ambience come together.</p>
+   <div class="btns"><a class="btn solid" href="#menu">Explore Our Menu</a><a class="btn" href="#reservations">Reserve Your Table</a></div>
+  </div>
+  <span class="scroll">Scroll</span>
+ </div>
+ <div class="sec wrap split">
+  <div><p class="eyebrow">Welcome to Qavalli</p><h2>Where Every Evening Becomes Extraordinary</h2><div class="rule"><span></span></div>
+   <p class="lead">Qavalli is a sophisticated destination in Habibganj for exceptional dining and memorable gatherings. Settle into rich surroundings, linger over generous Indian flavours and let the evening unfold at its own pace.</p>
+   <div class="btns"><a class="btn" href="#about">Discover Qavalli</a></div></div>
+  <div class="ph"><img data-img="1414235077428-338989a2e8c0" alt="Elegantly set dining table"></div>
+ </div>
+ <div class="sec band"><div class="wrap center">
+  <p class="eyebrow">From Our Kitchen</p><h2>Signature Dining</h2><div class="rule"><span></span></div>
+  <p class="lead">A sample selection. Dishes and prices are indicative.</p>
+  <div class="grid" id="signature" style="text-align:left"></div>
+ </div></div>
+ <div class="sec wrap">
+  <div class="center"><p class="eyebrow">The Qavalli Experience</p><h2>Three Reasons to Linger</h2></div>
+  <div class="features">
+   <article><b>I</b><h3>Royal Ambience</h3><p class="muted">An extraordinary setting inspired by elegance, rich textures, and timeless luxury.</p></article>
+   <article><b>II</b><h3>Exceptional Flavours</h3><p class="muted">A curated dining experience designed to celebrate flavour and indulgence.</p></article>
+   <article><b>III</b><h3>Memorable Celebrations</h3><p class="muted">A sophisticated destination for intimate gatherings, special occasions, and celebrations.</p></article>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="center"><p class="eyebrow">Ambience Gallery</p><h2>A Feast for the Eyes</h2><p class="lead">Representative imagery, to be replaced with photographs of Qavalli.</p></div>
+  <div class="gallery">
+   <figure class="ph big"><img data-img="1552566626-52f8b828add9" alt="Restaurant interior"><figcaption>Interiors</figcaption></figure>
+   <figure class="ph tall"><img data-img="1543007630-9710e4a00a20" alt="Warmly lit lights and seating"><figcaption>Warm light</figcaption></figure>
+   <figure class="ph"><img data-img="1414235077428-338989a2e8c0" alt="Table setting"><figcaption>The table</figcaption></figure>
+   <figure class="ph"><img data-img="1559339352-11d035aa65de" alt="Dining by a window"><figcaption>Seating</figcaption></figure>
+   <figure class="ph wide"><img data-img="1550966871-3ed3cdb5ed0c" alt="Dining room"><figcaption>Dining spaces</figcaption></figure>
+   <figure class="ph wide"><img data-img="1514362545857-3bc16c4c7d1b" alt="Drinks at a bar"><figcaption>The bar</figcaption></figure>
+  </div>
+ </div>
+ <div class="sec wrap center">
+  <p class="eyebrow">Guest Impressions</p><h2>Sample Reviews</h2>
+  <p class="lead">Demonstration text only. These are not real customer reviews.</p>
+  <div class="grid">
+   <article class="card"><div class="body"><span class="tag">Sample review</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>“A real guest's words about the ambience will appear here.”</p><p>Demo guest</p></div></article>
+   <article class="card"><div class="body"><span class="tag">Sample review</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>“A real guest's words about the food will appear here.”</p><p>Demo guest</p></div></article>
+   <article class="card"><div class="body"><span class="tag">Sample review</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>“A real guest's words about a celebration will appear here.”</p><p>Demo guest</p></div></article>
+  </div>
+  <div class="btns"><a class="btn" data-link="reviews">Read More Reviews</a></div>
+ </div>
+ <div class="sec band center"><div class="wrap">
+  <h2>Your Evening of Elegance Awaits</h2><div class="rule"><span></span></div>
+  <p class="lead">Join us for an extraordinary dining experience at Qavalli Bhopal.</p>
+  <div class="btns"><a class="btn solid" href="#reservations">Reserve a Table</a><a class="btn" href="#menu">Explore the Menu</a></div>
+ </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about" data-title="About">
+ <div class="hero short"><div class="ph"><img data-img="1550966871-3ed3cdb5ed0c" data-w="2000" alt=""></div>
+  <div class="wrap"><p class="eyebrow">About Qavalli</p><h1>The Art of Extraordinary Dining</h1><p class="sub">An experience crafted around elegance, atmosphere, and unforgettable moments.</p></div></div>
+ <div class="sec wrap center"><p class="eyebrow">Our Philosophy</p><h2>Hospitality, Unhurried</h2><div class="rule"><span></span></div>
+  <p class="lead">A fine evening is made of small things: a warm welcome, a table laid with care, food made to be shared and the time to enjoy it. That is the experience we want every guest to take home.</p></div>
+ <div class="band sec"><div class="wrap">
+  <div class="split"><div><p class="eyebrow">A Royal-Inspired Atmosphere</p><h2>Palace Notes in the Heart of Bhopal</h2><div class="rule"><span></span></div>
+   <p class="lead">Rich burgundy curtains frame the room. Intricate floral artwork draws the eye to the ceiling, where crystal chandeliers cast a warm glow over ornamental architectural details.</p></div>
+   <div class="ph"><img data-img="1552566626-52f8b828add9" alt="Ambience"></div></div>
+  <div class="split flip"><div><p class="eyebrow">In the Details</p><h2>Set With Intention</h2><p class="lead">Elegant seating invites you to stay, and refined table settings give each course its moment.</p></div>
+   <div class="ph"><img data-img="1414235077428-338989a2e8c0" alt="Refined table setting"></div></div>
+ </div></div>
+ <div class="sec wrap"><div class="center"><p class="eyebrow">The Dining Experience</p><h2>Made for Good Company</h2></div>
+  <div class="features">
+   <article><h3>Premium Ambience</h3><p class="muted">Soft light and layered textures set a calm, special mood.</p></article>
+   <article><h3>Memorable Dining</h3><p class="muted">Dishes chosen for the table, to be passed around and remembered.</p></article>
+   <article><h3>Thoughtful Hospitality</h3><p class="muted">Attentive service that lets you focus on your guests.</p></article>
+   <article><h3>Sophisticated Gatherings</h3><p class="muted">A graceful setting for family, friends and colleagues.</p></article>
+  </div>
+  <div class="split" style="margin-top:6rem"><div><h2>Arrive</h2><p class="lead">Step up to the second floor of Bansal One and leave Station Road behind.</p></div><div class="ph"><img data-img="1559339352-11d035aa65de" alt="Dining seating"></div></div>
+  <div class="split flip"><div><h2>Celebrate</h2><p class="lead">Raise a glass to the occasion, whether it is planned for weeks or decided this afternoon.</p></div><div class="ph"><img data-img="1514362545857-3bc16c4c7d1b" alt="Drinks"></div></div>
+ </div>
+ <div class="sec band center"><div class="wrap"><h2>Discover the Qavalli Experience</h2><div class="btns"><a class="btn solid" href="#reservations">Reserve Your Table</a></div></div></div>
+</section>
+
+<!-- MENU -->
+<section class="page" id="menu" data-title="Menu">
+ <div class="menuhead center"><div class="wrap"><p class="eyebrow">The Menu</p><h1>Flavours to Savour</h1><p class="lead">Sample menu with indicative prices. Please confirm dishes, prices and taxes with the restaurant.</p></div></div>
+ <div class="wrap" style="padding-bottom:6rem">
+  <div class="controls">
+   <input id="search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+   <button class="chip diet" data-diet="all" aria-pressed="true">All</button>
+   <button class="chip diet" data-diet="veg" aria-pressed="false">Vegetarian</button>
+   <button class="chip diet" data-diet="non" aria-pressed="false">Non-Vegetarian</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="dishes" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- RESERVATIONS -->
+<section class="page" id="reservations" data-title="Reservations & Parties">
+ <div class="hero short"><div class="ph"><img data-img="1559339352-11d035aa65de" data-w="2000" alt=""></div>
+  <div class="wrap"><p class="eyebrow">Reservations &amp; Parties</p><h1>Make It an Evening to Remember</h1><p class="sub">From intimate dinners to unforgettable celebrations, discover the perfect setting for your special moments.</p></div></div>
+ <div class="sec wrap" style="max-width:900px">
+  <div class="center"><p class="eyebrow">Table Reservation</p><h2>Request Your Table</h2><p class="lead">Your request opens in WhatsApp. A table is confirmed only when the restaurant replies.</p></div>
+  <form id="form" novalidate>
+   <div><label for="name">Full Name</label><input id="name" autocomplete="name" required><span class="err"></span></div>
+   <div><label for="phone">Phone Number</label><input id="phone" type="tel" autocomplete="tel" placeholder="98765 43210" required><span class="err"></span></div>
+   <div><label for="email">Email Address</label><input id="email" type="email" autocomplete="email" required><span class="err"></span></div>
+   <div><label for="date">Reservation Date</label><input id="date" type="date" required><span class="err"></span></div>
+   <div><label for="time">Reservation Time</label><input id="time" type="time" required><span class="err"></span></div>
+   <div><label for="guests">Number of Guests</label><select id="guests" required><option value="">Select</option></select><span class="err"></span></div>
+   <div><label for="seating">Seating Preference</label><select id="seating" required><option>Any Available Seating</option><option>Indoor Dining</option><option>Window Seating</option><option>Private/Group Seating</option></select><span class="err"></span></div>
+   <div><label for="occasion">Occasion</label><select id="occasion" required><option value="">Select</option><option>Birthday</option><option>Anniversary</option><option>Romantic Dinner</option><option>Family Gathering</option><option>Business Meeting</option><option>Casual Dining</option><option>Other</option></select><span class="err"></span></div>
+   <div class="full"><label for="requests">Special Requests (optional)</label><textarea id="requests" rows="4" maxlength="500"></textarea></div>
+   <button class="btn solid full" type="submit">Send Request on WhatsApp</button>
+   <p class="note full" id="status" role="status" hidden></p>
+  </form>
+ </div>
+ <div class="sec band"><div class="wrap center"><p class="eyebrow">Private Parties</p><h2>Celebrate With Us</h2>
+  <p class="lead">Tell us the occasion and guest count, and ask the team about seating, menus and availability.</p>
+  <div class="grid">
+   <article class="card"><div class="body"><h3>Birthdays &amp; Anniversaries</h3><p>Mark the date over a long, generous dinner.</p></div></article>
+   <article class="card"><div class="body"><h3>Family Gatherings</h3><p>Bring every generation to one table.</p></div></article>
+   <article class="card"><div class="body"><h3>Business Meetings</h3><p>Host colleagues and clients in refined surroundings.</p></div></article>
+  </div>
+  <div class="btns"><a class="btn solid" data-link="party">Enquire About a Party</a></div></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact" data-title="Contact">
+ <div class="menuhead center"><div class="wrap"><p class="eyebrow">Contact</p><h1>Find Your Way to Qavalli</h1></div></div>
+ <div class="sec wrap split" style="align-items:stretch">
+  <div class="info">
+   <div><p class="eyebrow">Address</p><address>Qavalli, Second Floor, Bansal One,<br>Plot No. CW-2, Station Road, Near Rani Kamlapati,<br>Zone-II, Habibganj, Bhopal,<br>Madhya Pradesh 462016, India.</address></div>
+   <div><p class="eyebrow">WhatsApp</p><a data-link="chat">+91 97537 33166</a></div>
+   <div><p class="eyebrow">Phone</p><span data-cfg="phone"></span></div>
+   <div><p class="eyebrow">Opening Hours</p><span data-cfg="hours"></span></div>
+   <div><p class="eyebrow">UPI ID</p><span data-cfg="upi"></span><p class="muted">Please confirm the ID with staff before paying.</p></div>
+   <div class="btns" style="margin:0;border:0"><a class="btn solid" data-link="chat">Message Us</a><a class="btn" data-link="map">Get Directions</a></div>
+  </div>
+  <iframe title="Map showing Qavalli, Bansal One, Bhopal" loading="lazy" src="https://www.google.com/maps?q=Qavalli,+Bansal+One,+Habibganj,+Bhopal+462016&output=embed"></iframe>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap fgrid">
+ <div><a class="logo" href="#home">QAVALLI<small>BHOPAL</small></a><p style="margin-top:1rem">Royal-inspired dining and celebrations in Habibganj, Bhopal.</p></div>
+ <div><h4>Explore</h4><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#reservations">Reservations &amp; Parties</a><a href="#contact">Contact</a></div>
+ <div><h4>Visit</h4><p>Qavalli, Second Floor, Bansal One, Plot No. CW-2, Station Road, Near Rani Kamlapati, Zone-II, Habibganj, Bhopal, Madhya Pradesh 462016, India.</p><a data-link="map">Google Maps directions</a></div>
+ <div><h4>Connect</h4><p>Phone: <span data-cfg="phone"></span></p><a data-link="chat">WhatsApp: 97537 33166</a><a data-link="instagram">Instagram (link to be added)</a><p>Hours: <span data-cfg="hours"></span></p></div>
+</div><p class="wrap" style="margin-top:3rem;color:var(--beige)">© <span id="year"></span> Qavalli Bhopal. All rights reserved.</p></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your order">
+ <div class="dhead"><h3>Your Order</h3><button class="icon" id="close" aria-label="Close cart">✕</button></div>
+ <div class="items" id="items"></div>
+ <div class="dfoot">
+  <div class="row" style="padding:0"><span>Subtotal</span><span class="price" id="subtotal"></span></div>
+  <button class="btn solid" id="order">Order on WhatsApp</button>
+  <button class="btn" id="continue">Continue Browsing</button>
+  <button class="link" id="clear">Clear cart</button>
+  <small class="muted">Sample prices. No payment is taken here. Your order is placed only after you send the message and the restaurant confirms it.</small>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== OWNER SETTINGS: edit these ===== */
+const CONFIG = {
+  whatsapp: "919753733166",
+  phone: "[PHONE_NUMBER_PLACEHOLDER]",
+  upi: "[UPI_ID_PLACEHOLDER]",
+  hours: "[OPENING_HOURS_PLACEHOLDER]",
+  instagram: "[INSTAGRAM_URL_PLACEHOLDER]",
+  reviews: "[GOOGLE_REVIEWS_URL_PLACEHOLDER]"
+};
+
+/* ===== SAMPLE MENU: replace names, prices and photos ===== */
+const P = {paneer:"1567188040759-fb8a883dc6d8",tikka:"1599487488170-d11ec9c172f0",curry:"1585937421612-70a008356fbe",butter:"1603894584373-5ac82b2ae398",biryani:"1563379091339-03b21ab4a4f8",veg:"1546833999-b9f581a1996d",naan:"1601050690597-df0568f70950",dessert:"1606313564200-e75d5e30476c",drink:"1513558161293-cdaf765ed2fd",coffee:"1461023058943-07fcbe16d735"};
+const CATS = ["Starters","Vegetarian Delights","Non-Vegetarian Specialties","Main Course","Breads & Rice","Desserts","Beverages"];
+const MENU = [
+ /* name, category index, description, price, photo, isVeg, isPopular */
+ ["Paneer Tikka",0,"Charred cottage cheese in spiced yoghurt, with mint chutney.",350,"tikka",1,1],
+ ["Dahi Ke Kebab",0,"Delicate hung-curd patties, crisp outside and soft within.",320,"paneer",1,0],
+ ["Crispy Corn",0,"Golden corn tossed with pepper, onion and lime.",280,"veg",1,0],
+ ["Chicken Tikka",0,"Boneless chicken marinated and roasted in the tandoor.",420,"tikka",0,0],
+ ["Murgh Malai Kebab",0,"Creamy, mildly spiced chicken kebabs.",450,"tikka",0,0],
+ ["Paneer Lababdar",1,"Paneer in a rich tomato and onion gravy.",420,"paneer",1,0],
+ ["Dal Makhani",1,"Black lentils slow-simmered with butter and cream.",360,"curry",1,1],
+ ["Shahi Paneer",1,"Paneer in a saffron-scented cashew gravy.",430,"paneer",1,0],
+ ["Veg Kofta Curry",1,"Vegetable dumplings in a velvety spiced sauce.",380,"curry",1,0],
+ ["Butter Chicken",2,"Tandoori chicken in a buttery tomato gravy.",550,"butter",0,1],
+ ["Chicken Tikka Masala",2,"Chargrilled chicken in a robust masala.",520,"butter",0,0],
+ ["Mutton Rogan Josh",2,"Slow-braised mutton with Kashmiri chilli and spices.",650,"curry",0,1],
+ ["Chicken Curry",2,"Home-style chicken in an aromatic onion gravy.",480,"curry",0,0],
+ ["Kadai Paneer",3,"Paneer and peppers with freshly ground spices.",410,"paneer",1,0],
+ ["Malai Kofta",3,"Paneer dumplings in a mild cream gravy.",400,"curry",1,0],
+ ["Chicken Biryani",3,"Fragrant basmati layered with spiced chicken.",520,"biryani",0,0],
+ ["Butter Naan",4,"Soft tandoor bread brushed with butter.",80,"naan",1,0],
+ ["Garlic Naan",4,"Naan topped with garlic and coriander.",95,"naan",1,0],
+ ["Tandoori Roti",4,"Whole-wheat bread from the tandoor.",45,"naan",1,0],
+ ["Jeera Rice",4,"Basmati tempered with cumin.",220,"biryani",1,0],
+ ["Vegetable Biryani",4,"Saffron rice layered with vegetables.",380,"biryani",1,0],
+ ["Gulab Jamun",5,"Warm milk dumplings in cardamom syrup.",180,"dessert",1,0],
+ ["Shahi Tukda",5,"Crisp bread, saffron rabri and pistachio.",240,"dessert",1,1],
+ ["Chocolate Brownie",5,"Warm, dense chocolate brownie. Ask about egg content.",260,"dessert",0,0],
+ ["Fresh Lime Soda",6,"Sweet, salted or mixed.",140,"drink",1,0],
+ ["Mango Lassi",6,"Chilled yoghurt blended with mango.",190,"drink",1,0],
+ ["Masala Chai",6,"Tea brewed with warming spices.",120,"coffee",1,0],
+ ["Cold Coffee",6,"Creamy chilled coffee.",220,"coffee",1,0]
+].map(([name,c,description,price,p,isVeg,isPopular],i)=>({id:i+1,name,category:CATS[c],description,price,image:P[p],isVeg:!!isVeg,isPopular:!!isPopular}));
+/* If the brownie is eggless, change its isVeg flag above. */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+const src = (id,w=900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+const store = {get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let toastTimer;
+function toast(m){$("#toast").textContent=m;$("#toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2600)}
+
+/* images fall back to the ornamental panel behind them */
+document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.style.visibility="hidden"},true);
+$$("img[data-img]").forEach(i=>{i.loading=i.dataset.w?"eager":"lazy";i.src=src(i.dataset.img,i.dataset.w||900)});
+
+/* placeholders and links */
+$$("[data-cfg]").forEach(el=>el.textContent=CONFIG[el.dataset.cfg]);
+const links={chat:wa("Hello Qavalli Bhopal, I have an enquiry."),party:wa("Hello Qavalli Bhopal, I would like to enquire about hosting a party.\nDate:\nGuests:\nOccasion:"),map:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Qavalli, Bansal One, Habibganj, Bhopal, Madhya Pradesh 462016"),instagram:CONFIG.instagram,reviews:CONFIG.reviews};
+$$("[data-link]").forEach(a=>{const url=links[a.dataset.link];
+ if(url.startsWith("http")){a.href=url;a.target="_blank";a.rel="noopener"}
+ else{a.href="#";a.onclick=e=>{e.preventDefault();toast("This link will be added soon.")}}});
+$("#year").textContent=new Date().getFullYear();
+
+/* cart */
+let cart={};
+try{const saved=JSON.parse(store.get("qavalliCart"))||{};
+ for(const [id,q] of Object.entries(saved)) if(MENU.some(d=>d.id==id)&&Number.isInteger(q)&&q>0) cart[id]=Math.min(q,99)}catch{}
+const lines=()=>Object.entries(cart).map(([id,q])=>({...MENU.find(d=>d.id==id),q}));
+const control=d=>cart[d.id]
+ ?`<div class="qty"><button data-act="dec" data-id="${d.id}" aria-label="Decrease ${d.name}">−</button><span>${cart[d.id]}</span><button data-act="inc" data-id="${d.id}" aria-label="Increase ${d.name}">+</button></div>`
+ :`<button class="add" data-act="inc" data-id="${d.id}">Add to Cart</button>`;
+const card=d=>`<article class="card"><div class="ph"><img loading="lazy" src="${src(d.image,700)}" alt="${d.name}"></div><div class="body">
+ <div style="display:flex;gap:.6rem;align-items:center"><span class="veg ${d.isVeg?"":"non"}" role="img" aria-label="${d.isVeg?"Vegetarian":"Non-vegetarian"}"></span>${d.isPopular?'<span class="tag">Popular</span>':""}</div>
+ <h3>${d.name}</h3><p>${d.description}</p><div class="row"><span class="price">${rupee(d.price)}</span>${control(d)}</div></div></article>`;
+
+let category="All",diet="all";
+function renderDishes(){
+ const q=$("#search").value.trim().toLowerCase();
+ const list=MENU.filter(d=>(category==="All"||d.category===category)&&(diet==="all"||d.isVeg===(diet==="veg"))&&(d.name+" "+d.description).toLowerCase().includes(q));
+ $("#dishes").innerHTML=list.map(card).join("")||'<p class="muted">No dishes match. Try another search or filter.</p>';
+}
+function renderCart(){
+ const l=lines(),total=l.reduce((s,d)=>s+d.price*d.q,0);
+ $("#count").textContent=l.reduce((s,d)=>s+d.q,0);
+ $("#subtotal").textContent=rupee(total);
+ $("#order").disabled=$("#clear").disabled=!l.length;
+ $("#order").style.opacity=l.length?1:.4;
+ $("#items").innerHTML=l.map(d=>`<div class="item"><div class="row" style="padding:0"><h3>${d.name}</h3><button class="link" data-act="remove" data-id="${d.id}">Remove</button></div>
+  <p class="muted">${rupee(d.price)} each</p><div class="row">${control(d)}<span class="price">${rupee(d.price*d.q)}</span></div></div>`).join("")
+  ||'<p class="muted center" style="padding:3rem 0">Your cart is empty.<br><a class="link" href="#menu">Browse the menu</a></p>';
+}
+function refresh(){$("#signature").innerHTML=[1,7,10,23].map(i=>card(MENU[i-1])).join("");renderDishes();renderCart();store.set("qavalliCart",JSON.stringify(cart))}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;
+ const {act,id}=b.dataset,had=cart[id];
+ if(act==="inc"){cart[id]=Math.min((had||0)+1,99);if(!had)toast("Added to your order")}
+ else if(act==="dec"){if(--cart[id]<1)delete cart[id]}
+ else delete cart[id];
+ refresh();
+});
+$("#tabs").innerHTML=["All",...CATS].map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
+const press=(list,on)=>list.forEach(x=>x.setAttribute("aria-pressed",x===on));
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;press($$("[data-cat]"),b);renderDishes()};
+$$(".diet").forEach(b=>b.onclick=()=>{diet=b.dataset.diet;press($$(".diet"),b);renderDishes()});
+$("#search").oninput=renderDishes;
+
+let opener;
+function drawer(open){
+ if(open)opener=document.activeElement;
+ $("#drawer").classList.toggle("open",open);$("#shade").classList.toggle("open",open);
+ document.body.style.overflow=open?"hidden":"";
+ if(open)setTimeout(()=>$("#close").focus(),60);else opener?.focus();
+}
+$("#cartBtn").onclick=()=>drawer(true);
+$("#close").onclick=$("#continue").onclick=$("#shade").onclick=()=>drawer(false);
+$("#clear").onclick=()=>{if(confirm("Clear your whole order?")){cart={};refresh()}};
+$("#order").onclick=()=>{
+ const l=lines();if(!l.length)return;
+ const msg=`Hello Qavalli Bhopal,\n\nI would like to place an order:\n\n${l.map((d,i)=>`${i+1}. ${d.name} x ${d.q} — ${rupee(d.price*d.q)}`).join("\n")}\n\nSubtotal: ${rupee(l.reduce((s,d)=>s+d.price*d.q,0))}\n\nPlease confirm my order.\n\nThank you.`;
+ window.open(wa(msg),"_blank","noopener");
+};
+
+/* navigation with History API */
+const header=$("#header"),nav=$("#nav"),burger=$("#burger");
+const onScroll=()=>header.classList.toggle("solidbg",scrollY>40);
+function menuOpen(o){nav.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.textContent=o?"✕":"☰";if(!drawerIsOpen())document.body.style.overflow=o?"hidden":""}
+const drawerIsOpen=()=>$("#drawer").classList.contains("open");
+function show(){
+ const id=location.hash.slice(1),page=$$(".page").find(p=>p.id===id)||$("#home");
+ $$(".page").forEach(p=>p.classList.toggle("active",p===page));
+ $$("nav a:not(.btn)").forEach(a=>a.hash==="#"+page.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.title=page.dataset.title+" | Qavalli Bhopal";
+ menuOpen(false);if(drawerIsOpen())drawer(false);
+ scrollTo({top:0,behavior:"instant"});onScroll();
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.link)return;
+ e.preventDefault();if(location.hash!==a.hash)history.pushState(null,"",a.hash);show();
+});
+addEventListener("popstate",show);addEventListener("scroll",onScroll,{passive:true});
+burger.onclick=()=>menuOpen(!nav.classList.contains("open"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){menuOpen(false);if(drawerIsOpen())drawer(false)}});
+
+/* theme */
+const setTheme=t=>{document.documentElement.dataset.theme=t;store.set("qavalliTheme",t)};
+setTheme(store.get("qavalliTheme")||"dark");
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* reservation */
+const form=$("#form"),F=id=>$("#"+id),pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+F("date").min=today();
+F("guests").innerHTML+=Array.from({length:20},(_,i)=>`<option>${i+1}</option>`).join("")+"<option>More than 20</option>";
+const mobile=v=>v.replace(/[\s-]/g,"").replace(/^(\+91|91(?=\d{10}$)|0)/,"");
+function problem(el){
+ const v=el.value.trim();
+ if(el.required&&!v)return "This field is required.";
+ if(el.id==="phone"&&!/^[6-9]\d{9}$/.test(mobile(v)))return "Enter a valid 10-digit Indian mobile number.";
+ if(el.id==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return "Enter a valid email address.";
+ if(el.id==="date"&&v<today())return "Choose today or a future date.";
+ if(el.id==="time"&&F("date").value===today()){const n=new Date();if(v<=`${pad(n.getHours())}:${pad(n.getMinutes())}`)return "Choose a later time."}
+ return "";
+}
+function check(el){const m=problem(el);el.setAttribute("aria-invalid",!!m);el.parentNode.querySelector(".err").textContent=m;return !m}
+const required=[...form.querySelectorAll("[required]")];
+required.forEach(el=>el.addEventListener("change",()=>check(el)));
+form.onsubmit=e=>{
+ e.preventDefault();F("date").min=today();
+ const bad=required.filter(el=>!check(el)),status=F("status");
+ status.hidden=false;status.classList.toggle("bad",!!bad.length);
+ if(bad.length){status.textContent="Please correct the highlighted fields.";bad[0].focus();return}
+ const v=id=>F(id).value.trim();
+ const date=new Date(v("date")+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const url=wa(`Hello Qavalli Bhopal,\n\nI would like to request a table reservation.\n\nName: ${v("name")}\nPhone: +91 ${mobile(v("phone"))}\nEmail: ${v("email")}\nDate: ${date}\nTime: ${v("time")}\nGuests: ${v("guests")}\nSeating: ${v("seating")}\nOccasion: ${v("occasion")}\nSpecial requests: ${v("requests")||"None"}\n\nPlease confirm availability.\n\nThank you.`);
+ window.open(url,"_blank","noopener");
+ status.textContent="Almost done: press Send in WhatsApp to complete your request. Your table is not booked until the restaurant confirms. ";
+ const a=Object.assign(document.createElement("a"),{href:url,target:"_blank",rel:"noopener",textContent:"WhatsApp didn't open? Tap here.",className:"link"});status.append(a);
+};
+
+refresh();show();
+</script>
+</body>
+</html>
